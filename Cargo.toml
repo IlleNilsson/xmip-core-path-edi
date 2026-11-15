@@ -15,8 +15,8 @@ path = "src/lib.rs"
 
 [dependencies]
 # A Technology depends on its parent Capability (repository-model.md). The
-# interchange is walked by the contract technologies' own syntax, never a
-# second reader of it.
+# interchange is walked by the Foundation's one segment walk through the
+# contract technologies' syntax, never a second reader of it.
 path = { package = "xmip-core-path", git = "https://github.com/IlleNilsson/xmip-core-path", branch = "main" }
 contract = { package = "xmip-core-contract", git = "https://github.com/IlleNilsson/xmip-core-contract", branch = "main" }
 edifact = { package = "xmip-core-contract-edi-edifact", git = "https://github.com/IlleNilsson/xmip-core-contract-edi-edifact", branch = "main" }

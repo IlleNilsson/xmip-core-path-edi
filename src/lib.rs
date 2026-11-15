@@ -13,11 +13,13 @@
 //! component of the second element of the `NAD` whose first element is
 //! `BY`; `REF#2/2` the second element of the second `REF`.
 //!
-//! A read walks the Stream's own text a segment at a time with the syntax's
-//! walk and cuts only a segment of its tag into elements and components;
-//! past the one it points at it walks on to the end, cutting nothing, so a
-//! malformed interchange is refused wherever it is, in the syntax's words.
-//! It never reads the interchange into a tree. A write needs the whole
+//! A read walks the Stream's own text a segment at a time — the
+//! Foundation's one segment walk, `message::segment`, given the syntax's
+//! delimiters by its contract technology — and cuts only a segment of its
+//! tag into elements and components; past the one it points at it walks on
+//! to the end, cutting nothing, so a malformed interchange is refused
+//! wherever it is, in the walk's and the syntax's words. It never reads the
+//! interchange into a tree. A write needs the whole
 //! interchange: it replaces one component in the tree the syntax reads and
 //! writes the interchange again in its own separators, a new Stream
 //! (ADR-0013).
@@ -157,7 +159,7 @@ trait Lies {
     fn cut(&self) -> Segment;
 }
 
-impl Lies for edifact::walk::Lying<'_> {
+impl Lies for edifact::segments::Lying<'_> {
     fn named(&self) -> &str {
         self.tag()
     }
@@ -167,7 +169,7 @@ impl Lies for edifact::walk::Lying<'_> {
     }
 }
 
-impl Lies for x12::walk::Lying<'_> {
+impl Lies for x12::segments::Lying<'_> {
     fn named(&self) -> &str {
         self.tag()
     }
@@ -232,7 +234,7 @@ impl Interchange {
 
     fn written(&self) -> Result<String, ContractError> {
         match self {
-            Self::Edifact(read) => Ok(read.written()),
+            Self::Edifact(read) => read.written().map_err(ContractError::new),
             Self::X12(read) => read.written().map_err(ContractError::new),
         }
     }
@@ -258,9 +260,9 @@ impl CompiledExpression for Address {
     fn read(&self, content: &Content<'_>) -> Result<Option<ScalarValue>, ContractError> {
         let text = content.text()?;
         let found = if x12(text) {
-            self.found(x12::walk::Walk::over(text).map_err(refused)?)
+            self.found(X12::walk(text).map_err(refused)?)
         } else {
-            self.found(edifact::walk::Walk::over(text).map_err(refused)?)
+            self.found(Edifact::walk(text).map_err(refused)?)
         }?;
         Ok(found
             .and_then(|segment| {
@@ -412,6 +414,10 @@ ST*850*0001~BEG*00*SA*PO4711**20260907~SE*3*0001~GE*1*1~IEA*1*000000001~";
         let lines = "UNB+UNOC:3+S+R'\r\nUNH+1+ORDERS:D:24A:UN'\n  BGM+220+PO-1+9'\nUNZ+1+R'\n";
         assert_eq!(read("UNH/2/1", lines), Some(text("ORDERS")));
         assert_eq!(read("BGM/3", lines), Some(text("9")));
+        // A space in UNA4 is no release character: `?` is a character.
+        let unreleased = "UNA:+.  'UNB+UNOC:3+S+R'FTX+AAI+++Why? Because'UNZ+0+R'";
+        assert_eq!(read("FTX/4", unreleased), Some(text("Why? Because")));
+        assert_eq!(read("UNZ/2", unreleased), Some(text("R")));
     }
 
     #[test]
@@ -423,7 +429,7 @@ ST*850*0001~BEG*00*SA*PO4711**20260907~SE*3*0001~GE*1*1~IEA*1*000000001~";
         };
         let short = Some("UNA is shorter than its six service characters".to_string());
         assert_eq!(said("UNB/1", "UNA:+.?"), short);
-        let open = Some("the last segment has no terminator".to_string());
+        let open = Some("a segment without its terminator".to_string());
         assert_eq!(said("UNB/1", "UNB+X"), open);
         assert_eq!(
             said("UNB/1", "un+X'"),
@@ -431,7 +437,7 @@ ST*850*0001~BEG*00*SA*PO4711**20260907~SE*3*0001~GE*1*1~IEA*1*000000001~";
         );
         let released = Some("the text ends on a release character".to_string());
         assert_eq!(said("UNZ/1", "UNB+1'UNZ+1?"), released);
-        assert_eq!(said("UNB/1", ""), Some("no segment".into()));
+        assert_eq!(said("UNB/1", ""), Some("no segment at all".into()));
         assert_eq!(
             said("ST/1", "ISA*00*~"),
             Some("ISA is shorter than its 106 characters".into())
