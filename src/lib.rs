@@ -427,7 +427,8 @@ ST*850*0001~BEG*00*SA*PO4711**20260907~SE*3*0001~GE*1*1~IEA*1*000000001~";
                 .strip_prefix("not an EDI interchange: ")
                 .map(str::to_string)
         };
-        let short = Some("UNA is shorter than its six service characters".to_string());
+        // The head is refused in the shape's words, as the shape reads it.
+        let short = Some("a UNA shorter than its nine characters".to_string());
         assert_eq!(said("UNB/1", "UNA:+.?"), short);
         let open = Some("a segment without its terminator".to_string());
         assert_eq!(said("UNB/1", "UNB+X"), open);
@@ -440,7 +441,7 @@ ST*850*0001~BEG*00*SA*PO4711**20260907~SE*3*0001~GE*1*1~IEA*1*000000001~";
         assert_eq!(said("UNB/1", ""), Some("no segment at all".into()));
         assert_eq!(
             said("ST/1", "ISA*00*~"),
-            Some("ISA is shorter than its 106 characters".into())
+            Some("an ISA shorter than its 106 characters".into())
         );
         let unterminated = PURCHASE.trim_end_matches('~');
         assert_eq!(said("IEA/1", unterminated), open);
