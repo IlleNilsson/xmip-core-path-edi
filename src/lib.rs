@@ -505,7 +505,7 @@ ST*850*0001~BEG*00*SA*PO4711**20260907~SE*3*0001~GE*1*1~IEA*1*000000001~";
             "UNA|^,! ~UNB^UNOC|3^S^R^260907|1345^REF~FTX^AAI^^^Price is 5!^ per unit~UNZ^0^REF~",
         );
         walked_as_the_tree_reads(
-            "UNB+UNOC:3+PARTY-A:ZZZ+ESSENTIALS:ZZZ+261111:0905+A0'\nUNH+1+ORDERS:D:24A:UN'\n\
+            "UNB+UNOC:3+PARTY-A:ZZZ+SYSTEM-TEST:ZZZ+261111:0905+A0'\nUNH+1+ORDERS:D:24A:UN'\n\
              BGM+220+PO-0+9'\nLIN+1++4006381333931:SRS'\nQTY+21:0:PCE'\nUNS+S'\nUNT+6+1'\n\
              UNZ+1+A0'\n",
         );

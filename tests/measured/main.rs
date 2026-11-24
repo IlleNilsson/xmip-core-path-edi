@@ -30,7 +30,7 @@ const ROUNDS: usize = 100 * xcore::fastest::FIVE;
 /// The order the root's `carried` program drops, with `lines` order lines.
 fn order(lines: usize) -> String {
     let mut text = String::from(
-        "UNB+UNOC:3+PARTY-A:ZZZ+ESSENTIALS:ZZZ+261111:0905+A1'\n\
+        "UNB+UNOC:3+PARTY-A:ZZZ+SYSTEM-TEST:ZZZ+261111:0905+A1'\n\
          UNH+1+ORDERS:D:24A:UN'\nBGM+220+PO-1+9'\n",
     );
     for line in 1..=lines {
