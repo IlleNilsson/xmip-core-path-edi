@@ -43,11 +43,6 @@ contract technologies' own walks it replaced, in one program round by
 round, the read takes 0.84 to 0.86 of their time carried and 0.67 to 0.73
 grown, and an X12 `ST/1` 0.63 to 0.66.
 
-## Toolchain
-
-`rust-toolchain.toml` pins the toolchain for the whole estate. Do not change it
-here.
-
 ## Verification
 
 The included workflow is manual-only and calls the versioned shared workflow at
