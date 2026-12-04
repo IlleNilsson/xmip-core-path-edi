@@ -1,7 +1,7 @@
 # xmip-core-path-edi
 
 The `edi` path technology, a technology of
-[xmip-core-path](https://github.com/IlleNilsson/xmip-core-path). It carries
+[xmip-core-path](https://github.com/xmip-io/xmip-core-path). It carries
 `EdiLanguage`, the `PathLanguage` for the language `edi`: a segment, element
 and component of an EDIFACT or X12 interchange, read for promote, route and
 process and written for demote. A path is
@@ -11,7 +11,7 @@ process and written for demote. A path is
 **A read cuts only its segment** (ADR-0066, amendments 2026-11-14 and
 2026-11-15). The Stream's own text, borrowed and never copied, is walked a
 segment at a time by the Foundation's one segment walk
-([xmip-core-message](https://github.com/IlleNilsson/xmip-core-message)'s
+([xmip-core-message](https://github.com/xmip-io/xmip-core-message)'s
 `segment`), through the syntax that hands it its delimiters —
 `xmip-core-contract-edi-edifact`'s `Interchange::walk` in the service
 characters the `UNA` advises or the default set, releases honored, or
@@ -46,4 +46,4 @@ grown, and an X12 `ST/1` 0.63 to 0.66.
 ## Verification
 
 The included workflow is manual-only and calls the versioned shared workflow at
-`IlleNilsson/.github@v1`.
+`xmip-io/.github@v1`.

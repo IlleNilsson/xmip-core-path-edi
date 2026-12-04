@@ -3,7 +3,7 @@ name = "xmip-core-path-edi"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-path-edi"
+repository = "https://github.com/xmip-io/xmip-core-path-edi"
 description = "EDI path technology: a segment, element and component of an EDIFACT or X12 interchange, read and written, for promote, demote, route and process. A xmip-core-path technology."
 publish.workspace = true
 
